@@ -12,3 +12,10 @@ figcaption { margin-top:8px; color:var(--muted); font-size:.875rem; }
   .hero { padding-top:50px; padding-bottom:54px; }
   .exhibit, article { padding:16px; }
 }
+
+nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:.25em; }
+.roadmap-page > article { padding:0; border:0; background:none; }
+.roadmap-page article > header { background:none; }
+.research-roadmap { padding-left:1.8rem; }
+.research-roadmap > li { padding:0 0 1rem .5rem; margin:0 0 1.25rem; border-bottom:1px solid #344650; }
+.research-roadmap > li::marker { color:var(--accent); font-weight:700; }
