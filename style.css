@@ -19,3 +19,16 @@ nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:.2
 .research-roadmap { padding-left:1.8rem; }
 .research-roadmap > li { padding:0 0 1rem .5rem; margin:0 0 1.25rem; border-bottom:1px solid #344650; }
 .research-roadmap > li::marker { color:var(--accent); font-weight:700; }
+
+.hero{padding-block:clamp(36px,6vw,80px)}.subtitle{margin:14px 0}
+#contents{margin-top:44px;border-top:1px solid #527478;padding-top:12px}
+#contents ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px 22px;padding:0;list-style:none}
+#contents a,.up{text-decoration:none}a:hover{text-decoration:underline}
+.up{float:right;font-size:14px}.lead,main>section>h2{max-width:38em}
+.lead{font-size:clamp(21px,3vw,29px);line-height:1.5}
+main>section>h2{margin:12px 0 32px}section section{padding:0;border:none}
+h3{margin-top:36px}h4{font-size:19px;margin:18px 0 10px}
+p,li,dd{overflow-wrap:anywhere}section p,section li{max-width:78ch}
+#ledger{border-left:2px solid var(--accent);padding-left:clamp(14px,3vw,32px);margin:42px 0}
+:target{scroll-margin-top:20px}.controls>*{max-width:100%}
+.triangle{max-width:720px;margin:30px auto}.triangle svg{width:100%;height:auto;display:block}.triangle figcaption{margin-top:24px}
