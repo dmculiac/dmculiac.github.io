@@ -1,0 +1,230 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The First Ten Molecules — The Unspoken Hand</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;padding:20px;background:#080f19;color:#edf5ff;font:14px system-ui}small{letter-spacing:2px;color:#7bdfce}h1{font-size:26px;margin:6px 0}header,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}p,span{color:#aec1d6}article{position:relative;background:radial-gradient(ellipse,#1a3248,#091320 78%);border:1px solid #283949;border-radius:18px;overflow:hidden}canvas{width:100%;height:clamp(310px,51vh,670px);display:block;touch-action:none;cursor:grab}aside{position:absolute;top:14px;left:18px;pointer-events:none;color:#b2c6d8;font-size:12px}section{padding:14px 0}button,select{background:#172539;color:white;padding:9px 13px;border:1px solid #34455b;border-radius:8px;cursor:pointer}button:hover{border-color:#71dec7}#play{background:#86ecd5;color:#102331;width:84px;font-weight:bold}input{accent-color:#7ce4ce;vertical-align:middle}#time{flex:1;min-width:95px}output{font:14px monospace}label{white-space:nowrap}footer{border-top:1px solid #27384a;color:#c7d6e7}b{color:#ff94ae}
+#stats,.ticks{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}#stats{padding:12px 16px;background:#101f30;border-top:1px solid #29394a}strong{color:#90efdd}#time{width:100%;margin:0;cursor:pointer}.ticks{font-size:12px;color:#adc1d5}section{padding:10px 0;gap:9px}#rail{height:5px;margin:0 8px 3px;border-radius:8px;background:#304257}#window{height:100%;background:#fa92af}#phase{color:#ffadc1}p{margin:7px 0 12px}footer{padding-bottom:20px}select{padding:8px}button{padding:8px 11px}#clock{min-width:76px}summary{cursor:pointer;color:#80e5cf}details{line-height:1.6}#stats span{color:#d6e4ef}button:disabled{opacity:.5}@media(max-width:550px){body{padding:10px}aside{font-size:10px}#stats{font-size:12px}canvas{height:340px}}
+#tools{border-top:1px solid #29394a;font-size:13px;gap:8px 13px}#size{width:82px}#alignment{background:#152337;color:#ffe19b;padding:9px 16px;font-variant-numeric:tabular-nums}#alignment:empty{display:none}canvas{height:clamp(290px,48vh,640px)}#tools label{cursor:pointer}header{padding-bottom:6px}main{display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:12px}main:has(#ledger[hidden]){grid-template-columns:1fr}#ledger{border-radius:18px;background:#101d2d;padding:16px;border:1px solid #29394a;font-size:13px;font-variant-numeric:tabular-nums}#ledger h2{font-size:16px;margin:0 0 6px}#stamp{float:right;color:#8eebda;font:13px monospace}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{text-align:left;padding:10px 2px;border-bottom:1px solid #29394a}th{font-weight:500;font-size:12px;color:#9cb3cc}td:last-child,th:last-child{text-align:right}#ledger p{line-height:1.45;font-size:12px}#ledger button{padding:6px 10px}#ledger button:disabled{cursor:default}.lost{color:#ff9da9}.new{color:#81ebce}@media(max-width:900px){main{grid-template-columns:1fr}td,th{padding:5px}#ledger{padding:12px}#ledger p{margin:4px 0}} body{max-width:1660px;padding:12px 20px}#viewer{background:#080f19}#bar{padding:5px 0 9px}#bar span{margin-left:auto}#full{color:#8df1dc;border-color:#529e95;font-weight:bold}#tools[hidden]{display:none}canvas{height:clamp(380px,64vh,950px)}#stats{padding:7px 14px}#ledger{overflow:auto}#viewer.big{position:fixed;inset:0;z-index:20;width:100%;height:100dvh;display:flex;flex-direction:column;padding:6px 12px;overflow:auto}body:has(.big){overflow:hidden}.big main{flex:1;min-height:180px;grid-template-rows:minmax(0,1fr)}.big article{display:flex;flex-direction:column;min-height:0}.big canvas{height:0;flex:1;min-height:0}.big #chart,.big #events,.big .ticks,.big #rail{display:none}.big #time{flex:none;margin-bottom:6px}.big #transport{padding:6px 0}.big #bar{padding:1px 0 6px}.big #tools{max-height:23vh;overflow:auto;flex:none}#transport,#bar{flex-shrink:0}#transport #count{margin-left:auto}#bar label{cursor:pointer}
+@media(max-width:900px){#viewer{display:flex;flex-direction:column}main{display:contents}#ledger{order:10}canvas{height:clamp(300px,52vh,550px)}.big article{flex:1;min-height:180px}.big #ledger{flex:none;max-height:30vh}.big #bar span,#count{display:none}body{padding:8px}#bar,#transport{gap:5px;font-size:12px}button,select{padding:7px}#bar span{display:none}}
+@media(max-height:510px){.big #stats,.big #tor,.big #alignment,.big #bar span{display:none!important}.big #bar,.big #transport{padding:2px 0}.big button,.big select{padding:4px 8px}}
+
+body{background:#101a22;color:#e9efee}nav.primary{display:flex;gap:12px 24px;flex-wrap:wrap;padding:15px 0 24px;font-size:14px}a{color:#8dd9c5}nav a{text-decoration:none}nav a:first-child{margin-right:auto;font-weight:700;letter-spacing:.1em}nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.intro{background:radial-gradient(ellipse at 80% 20%,#244b50,transparent 75%),#111e29;padding:clamp(20px,3vw,46px);margin-bottom:22px;border-radius:16px}
+.intro h1{font-size:clamp(35px,5vw,74px);font-weight:500;letter-spacing:-.05em;line-height:1.08;margin:12px 0}
+.intro p{max-width:780px;line-height:1.55;font-size:clamp(16px,1.4vw,21px);color:#cee0e3}
+#viewer:not(.big){padding:10px;border-radius:14px}footer h2{font-size:30px;font-weight:500;letter-spacing:-.025em}footer p{font-size:17px;color:#c5d5d9}footer{padding:20px 0}#watch{background:#86ecd5;color:#0b2230;font-weight:700}#watch:disabled{display:none}
+</style>
+<nav class="primary" aria-label="Main navigation"><a href="index.html">Unspoken Hand</a><a href="first-ten-molecules.html" aria-current="page">The First Ten Molecules</a><a href="conversations/index.html">Conversations from the Basement</a><a href="engineering/index.html">Engineering Journal</a></nav>
+<div class=intro><small>A COMPUTATIONAL THOUGHT EXPERIMENT</small><h1>The First Ten Molecules</h1><p>Five water molecules become four, then five again. Did the original structure survive? To find out, we follow each molecule and each hydrogen through the encounter.</p><a href="#method">Why start with ten?</a>　 <a href="#search">How we search the data</a></div>
+<header><h2>Escape and recapture</h2><span>8 seconds · Scripted illustration · No MBX trajectory data</span></header>
+<p>Follow <b>coral 4</b> as it leaves the gold parent and returns. Does the same hydrogen point toward P when contact resumes?</p><div id=viewer><section id=bar><button id=watch>▶ Watch event</button><button id=full>⛶ Fullscreen</button><button id=options aria-expanded=false>Overlays ▾</button><label><input id=showTable checked type=checkbox> Relationships</label><button id=home>Reset view</button><span>Illustrative · 8 s</span></section><section id=tools hidden><label><input id=trail checked type=checkbox> Path</label><label><input type=checkbox checked id=rings> Molecular planes</label><label style="color:#ffabc0">Torque halo <select id=halo><option value="4">4 · Coral</option><option value="0">P · Parent</option><option value="both">P + 4</option><option value="1">1 · Blue</option><option value="2">2 · Violet</option><option value="3">3 · Green</option><option value="all" selected>All</option><option value="off">Off</option></select></label><label><input type=checkbox id=roles checked> Arrows</label><label>Angle <select id=choice><option value=34>3 – P – 4</option><option value=14>1 – P – 4</option><option value=24>2 – P – 4</option><option value=12>1 – P – 2</option><option value=13>1 – P – 3</option><option value=23>2 – P – 3</option><option value="" selected>Off</option></select></label><label><input type=checkbox id=guide> O–O lines</label><label><input type=checkbox id=hide> Hide H</label><label><input id=plane checked type=checkbox> Parent plane</label><label><input id=pair type=checkbox> Isolate P + 4</label><label><input id=labels type=checkbox checked> Labels</label><label><input type=checkbox id=align> H alignment</label><label>Ball size <input id=size type=range min=55 max=135 value=100></label></section><main><article><canvas id="scene"></canvas><aside>Drag to rotate · Scroll to zoom</aside><div id=tor style="padding:8px 14px;color:#ffd7a9;background:#101f30"></div><div id=stats><span id=phase></span><span id=measure></span><span id=dist></span></div><div id=alignment></div></article><div id=ledger><output id=stamp></output><h2>Parent relationships</h2><span>Geometric candidates · P is gold</span><table><thead><tr><th>Child</th><th>Donor → receiver</th><th>O–O Å</th><th>Tilt</th><th>Status</th></tr></thead><tbody id=rows></tbody></table><p>Tilt from the parent plane ranges from 0° (parallel) to 90° (perpendicular).</p><p>Compared with the snapshot 150 fs earlier, or the start if sooner. A lost link shows its previous direction. Both directions can qualify.</p><button id=backEvent>‹ Previous change</button> <button id=fwdEvent>Next change ›</button><p id=rule>O–O ≤ 3.50 Å and O–H offset ≤ 30°. Pink marks the interval outside this rule for molecule 4.</p></div></main>
+<section id=transport><button id="play">Play</button><button id="prev" aria-label="Previous frame">◀</button><button id="next" aria-label="Next frame">▶</button><output id=clock></output><label>Rate <select id=fps><option value=15>15 fps</option><option value=30>30 fps</option></select></label><label>Speed <select id=speed aria-label="Speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option selected value="1">1×</option><option value="2">2×</option></select></label><output id=count></output></section>
+<div id=chart><div class=ticks><span>P–4 oxygen separation · Å</span><span>Dashed line 3.50 · Peak 5.10</span></div><svg viewBox="0 0 1000 66" style="display:block;width:100%;max-height:84px;background:#101f30;border-radius:9px" aria-label="Oxygen separation in angstroms over the clip" preserveAspectRatio="none"><path d="M0 41 H1000" stroke="#91acc0" stroke-dasharray="5 4"/><path id=trace stroke="#ff94ae" stroke-width="2.6" fill="none"/><path id=cursor stroke="#8ff7df" stroke-width="2"/><circle id=dot r="5" fill="#8ff7df"/></svg></div><div id=rail><div id=window></div></div><input type=range min=0 max=600 value=0 id=time aria-label="Illustrative time">
+<div class=ticks><span>0 fs</span><span>750</span><span>1,500</span><span>2,250</span><span>3,000 fs</span></div>
+<section id=events><b id=life></b><button onclick="seek(0)">Initial contact</button><button id=exit>Departure</button><button id=near>Turning point</button><button id=entry>Recapture</button><button onclick="seek(600)">Final contact</button><button id=replay>Replay</button></section>
+</div><footer>
+<div style="max-width:790px;margin:24px auto;line-height:1.6;font-size:16px"><small>THE UNSPOKEN HAND　 /　 THE FIRST TEN MOLECULES</small><h2>What survived the separation?</h2>
+<p>Count the molecules around the gold parent and the story looks simple. Five become four, then five again. Follow the two hydrogens on the returning molecule and a different story emerges. The same water molecule returns with a different hydrogen pointing toward the parent.</p>
+<p>This clip uses five scripted molecules. The curve tracks the oxygen separation between P and 4, from 2.85 Å to 5.10 Å and back. The dashed line marks 3.50 Å. Here, “escape” means leaving a geometric contact. The script prescribes the return, so it cannot tell us what force brought the molecule back or whether it became physically unbound.</p>
+<h2 id=method>Why start with ten?</h2><p>In a large simulation, a population count can hide a change of identity. Even a simple question about a returning molecule requires us to track who left, who stayed and who came back. With ten molecules, there are only 45 distinct pairs to follow.</p><p>In our computational thought experiment, we give up to nine water molecules simultaneous access to a central molecule. Equal starting distances still leave different hydrogen orientations. Once we release the preparation constraints, the molecules evolve freely under forces calculated with MBX, the software we use to evaluate the MB-pol model of water. There are no walls to send a departing molecule back.</p>
+<p>We deliberately shorten the wait for an encounter. That choice lets us study how neighbors compete once they are close together. It also means these runs cannot tell us how often such encounters occur in liquid water.</p>
+<h2 id=search>How we search the data</h2><p>Our first targets are the longest-lived groups of four and five. We trace each group back to its origin, then follow its members after the first departure. A recurring four–five–four sequence is especially revealing if the same four molecules stay together.</p><p>We record atomic positions, velocities and forces every 0.05 femtoseconds in these runs. A short replay helps us choose where to look. We return to the original frames to check the sequence of events.</p><p> Did the parent turn? Did a neighbor catch the departing molecule? Did the other four preserve their arrangement? The viewer lets us pause at a change, check the distances and follow individual hydrogens. In a larger collection we can search for that specific sequence, then return to the full trajectory to examine what happened between the frames.</p></div><details><summary>How to read the viewer</summary><span>Drag to rotate and scroll to zoom. Thin rings pass through each oxygen in its molecular plane. Arrowed halos are perpendicular to net torque and disappear below 2.5% of peak.  H alignment measures orientation only. Halos show the direction and relative strength of net torque implied by scripted motion. The arrows show a turning tendency, not spin. The ring fades near zero and its arrows reverse when the torque reverses. Drag if the ring appears edge-on. Each percent uses that molecule’s peak over the clip. The calculation sums r × ma about the molecular center of mass using relative masses 16:1:1 and a centered second difference. No MBX forces or individual bond torques are shown.<br>White dashed arrows mark candidate donations between P and each child when O–O ≤ 3.50 Å and the donor O–H is within 30° of the direction toward the other oxygen. These are geometric cues only. The pink interval marks the absence of a P–4 candidate. No hydrogen bond or expected pentamer lifetime is inferred. The gold arc shows the projected angle, with its true 3D value in degrees. A regular tetrahedron gives 109.47°.<br>Large spheres are oxygens. Small spheres are hydrogens 1 and 2. Sizes are exaggerated. Each step advances 5 illustrative fs. At 1× both rates cover the same 8-second clip.</span></details></footer>
+<script>
+const $=id=>document.getElementById(id),c=$('scene'),g=c.getContext('2d'),{sin,cos,PI}=Math,colors=['#ffbd26','#38caff','#9b83ff','#27dfad','#ff5378']
+let yaw=0,pitch=0,zoom=1,t=0,run=false,last=0,drag
+function coral(u){let R=2.85+2.25*u,alpha=.61+.14*u;return [R*cos(alpha),-R*sin(alpha)*cos(.78),R*sin(alpha)*sin(.78)]}
+function orient(f){return PI-.61-.14*(1-cos(f))/2-.912*cos(f/2)}
+const Y=n=>54-45*(1-cos(2*PI*n/600))/2
+$('trace').setAttribute('d',Array.from({length:601},(_,n)=>(n?'L':'M')+(n/0.6)+' '+Y(n)).join(' '))
+$('replay').onclick=()=>{seek(0);toggle(true)}
+const add=(a,b)=>a.map((x,k)=>x+b[k]),mul=(a,b)=>a.map(x=>x*b),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],norm=a=>Math.hypot(...a),un=a=>mul(a,1/norm(a))
+function geometry(i,f){
+let [a,b]=[[PI+.15*sin(f),.72+.13*sin(f)],[1.62+.17*sin(f),.5],[-1.64+.12*cos(f),.4],[-1.25+.12*sin(f),-.65],[orient(f),-.78]][i]
+let v=[-1,1].map(j=>{let x=a+j*.912;return mul([cos(x),sin(x)*cos(b),sin(x)*sin(b)],.96)})
+return [[0,0,0],...v]}
+function com(z){return mul(add(z[1],z[2]),1/18)}
+function torque(i,f){
+let a=geometry(i,f-.001),b=geometry(i,f),c=geometry(i,f+.001),m=com(b)
+return b.reduce((v,x,j)=>add(v,mul(cross(add(x,mul(m,-1)),add(add(a[j],c[j]),mul(x,-2))),j?1:16)),[0,0,0])}
+const peaks=colors.map((_,i)=>Math.max(...Array.from({length:600},(_,j)=>norm(torque(i,j*PI/300)))))
+function coordinates(f){return [[0,0,0],[-2.05,-1.86+.1*sin(f),-1],[-2.1,1.9,1],[1.45,2.04+.12*sin(f),-1.5],coral((1-cos(f))/2)]}
+function candidates(f){
+let pos=coordinates(f),out=[]
+for(let k=1;k<5;k++)for(let i of [0,k]){
+let j=k-i,d=add(pos[j],mul(pos[i],-1)),atoms=geometry(i,f)
+if(norm(d)>3.5)continue
+for(let h of [1,2])if(un(d).reduce((z,x,l)=>z+x*atoms[h][l],0)>=.96*cos(PI/6))out.push({i,j,h,k,key:(i||'P')+' H'+(h===1?'₁':'₂')+' → '+(j||'P')})}
+return out}
+const frames=Array.from({length:601},(_,n)=>candidates(2*PI*n/600))
+function changeList(pair){let events=[],prev
+frames.forEach((a,n)=>{let v=a.filter(x=>!pair||x.k===4).map(x=>x.key).join();if(n&&prev!==v)events.push(n);prev=v});return events}
+const jumps=[changeList(false),changeList(true)]
+const [loss,back]=jumps[1]
+$('window').style.cssText='margin-left:'+loss/6+'%;width:'+(back-loss)/6+'%'
+$('life').textContent='P–4 gap ≈ '+(back-loss)*5+' fs'
+$('exit').onclick=()=>seek(loss);$('near').onclick=()=>seek(300);$('entry').onclick=()=>seek(back)
+function tiltToParent(n,k){
+function normal(i){let a=geometry(i,2*PI*n/600);return un(cross(a[1],a[2]))}
+let p=normal(0),v=normal(k)
+return (180/PI*Math.acos(Math.min(1,Math.abs(v.reduce((z,x,j)=>z+x*p[j],0))))).toFixed(1)}
+function updateTable(n,pair,pos){
+$('ledger').hidden=!$('showTable').checked
+if($('ledger').hidden)return
+$('stamp').value=n*5+' fs'
+let cur=frames[n],old=frames[Math.max(0,n-30)],html=''
+for(let k=pair?4:1;k<=4;k++){
+let a=cur.filter(x=>x.k===k),b=old.filter(x=>x.k===k)
+let list=[...a,...b.filter(x=>!a.some(y=>x.key===y.key))]
+if(!list.length)list=[null]
+let dirs=[],states=[]
+for(let x of list){
+let state=!x?'None':!a.includes(x)?'Lost':!n?'Initial':b.some(y=>x.key===y.key)?'Kept':'New'
+let cl=state.toLowerCase()
+dirs.push('<div class="'+cl+'">'+(x?x.key:'—')+'</div>');states.push('<div class="'+cl+'">'+state+'</div>')}
+html+='<tr><td style="color:'+colors[k]+'">● '+k+'</td><td>'+dirs.join('')+'</td><td>'+norm(pos[k]).toFixed(2)+'</td><td>'+tiltToParent(n,k)+'°</td><td>'+states.join('')+'</td></tr>'}
+$('rows').innerHTML=html
+let ev=jumps[+pair],prev=ev.filter(x=>x<n).pop(),next=ev.find(x=>x>n)
+$('backEvent').disabled=prev===undefined;$('fwdEvent').disabled=next===undefined
+$('backEvent').onclick=()=>seek(prev);$('fwdEvent').onclick=()=>seek(next)}
+function draw(){
+$('ledger').hidden=!$('showTable').checked;let w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2)
+if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+g.setTransform(d,0,0,d,w*d/2,h*d/2);g.clearRect(-w/2,-h/2,w,h)
+let s=Math.min(w/11.5,h/(yaw===0&&pitch===0?8.65:11.5))*zoom,r=s*.52*$('size').value/100,q=2*PI*Math.round(t)/600,u=(1-cos(q))/2,items=[]
+$('clock').value=Math.round(t)*5+' fs'
+$('count').value='Step '+String(Math.round(t)).padStart(3,'0')+' / 600'
+function proj([x,y,z]){let a=x*cos(yaw)+z*sin(yaw),b=z*cos(yaw)-x*sin(yaw);return [s*a,s*(y*cos(pitch)-b*sin(pitch)),s*(y*sin(pitch)+b*cos(pitch))]}
+function line(a,b,width,color,dash=[]){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.setLineDash(dash);g.strokeStyle=color;g.lineWidth=width;g.stroke();g.setLineDash([])}
+let tilt=.72+.13*sin(q),angle=.15*sin(q)
+function vec(a,b){return [cos(a),sin(a)*cos(b),sin(a)*sin(b)]}
+if($('plane').checked){g.beginPath();for(let i=0;i<=100;i++)g.lineTo(...proj(vec(i*PI/50,tilt).map(x=>x*2.15)));g.fillStyle='#ffce4920';g.fill();g.strokeStyle='#ffda73aa';g.lineWidth=1;g.stroke()}
+function ball(p,R,col,tag){
+items.push([p[2],()=>{let [x,y]=p;let grad=g.createRadialGradient(x-R*.35,y-R*.44,0,x,y,R)
+for(let [a,k] of [[0,'#fff'],[.13,'#ffffff66'],[.5,'#ffffff00'],[.85,'#00000066'],[1,'#00000099']])grad.addColorStop(a,k)
+g.beginPath();g.arc(x,y,R,0,PI*2);g.fillStyle=col;g.fill();g.fillStyle=grad;g.fill()
+g.beginPath();g.ellipse(x-R*.32,y-R*.55,R*.22,R*.09,-.48,0,PI*2);g.fillStyle='#ffffffc4';g.fill()
+if($('labels').checked){g.beginPath();g.arc(x,y+R*.09,R*.39,0,PI*2);g.fillStyle='#f7fcff';g.fill();g.fillStyle='#132034';g.font='bold '+R*.54+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(tag,x,y+R*.11)}
+}])}
+let positions=[],hit=[],offsets=[]
+function water(i,pos,a,b){positions[i]=pos;if($('pair').checked&&i>0&&i<4)return
+let p=proj(pos),col=colors[i];ball(p,r,col,i||'P')
+hit[i]=p
+if(i===4)for(let h of [-1,1]){
+let v=vec(a+h*.912,b),dot=-pos.reduce((z,x,k)=>z+x*v[k],0)/Math.hypot(...pos)
+offsets.push((Math.acos(Math.max(-1,Math.min(1,dot)))*180/PI).toFixed(1))}
+if($('hide').checked)return
+for(let j of [0,1]){let v=vec(a+(2*j-1)*.912,b),end=proj(pos.map((x,k)=>x+.96*v[k]))
+line(p,end,r*.36,'#8191a3');line(p,end,r*.17,'#dee8ef')
+ball(end,r*.53,'#'+col.slice(1).match(/../g).map(x=>Math.round(159+parseInt(x,16)*.375).toString(16)).join(''),j+1)}}
+water(0,[0,0,0],PI+angle,tilt)
+water(1,[-2.05,-1.86+.1*sin(q),-1],1.62+.17*sin(q),.5)
+water(2,[-2.1,1.9,1],-1.64+.12*cos(q),.4)
+water(3,[1.45,2.04+.12*sin(q),-1.5],-1.25+.12*sin(q),-.65)
+water(4,coral(u),orient(q),-.78)
+$('alignment').textContent=$('align').checked?'Molecule 4 · O–H offset from the direction to P　 H₁ '+offsets[0]+'°　 H₂ '+offsets[1]+'°　 (0° points at P)':''
+const L=v=>Math.hypot(...v),unit=v=>v.map(x=>x/L(v)),D=L(positions[4]),pair=$('pair').checked
+const nstep=Math.round(t)
+$('phase').textContent=nstep<loss?'5 · Initial contact':nstep===300?'4 · Turning point':nstep<300?'4 · Moving away':nstep<back?'4 · Returning':'5 · Recaptured'
+$('cursor').setAttribute('d','M'+nstep/.6+' 0 v66');$('dot').setAttribute('cx',nstep/.6);$('dot').setAttribute('cy',Y(nstep))
+if($('trail').checked){for(let k=Math.max(1,nstep-300);k<=nstep;k+=2){let p=proj(coral((1-cos(PI*k/300))/2));g.fillStyle='rgba(255,150,175,'+(.9*(1-(nstep-k)/301))+')';g.beginPath();g.arc(p[0],p[1],2,0,PI*2);g.fill()}}
+$('choice').disabled=pair
+let ids=pair||!$('choice').value?[4]:Array.from($('choice').value,Number)
+$('dist').textContent=ids.map(i=>'P–'+i+'  '+L(positions[i]).toFixed(2)+' Å').join('   ·   ')
+$('measure').textContent=''
+if($('guide').checked)for(let i of ids)line([0,0],hit[i],1.5,colors[i],[5,4])
+let badge
+if(ids.length==2){
+let [a,b]=ids.map(i=>unit(positions[i])),theta=Math.acos(Math.min(1,Math.max(-1,a.reduce((sum,x,k)=>sum+x*b[k],0)))),deg=(theta*180/PI).toFixed(1)+'°'
+$('measure').textContent=ids.join(' – P – ')+'   '+deg
+function arc(f,R){return proj(a.map((x,k)=>R*(sin((1-f)*theta)*x+sin(f*theta)*b[k])/sin(theta)))}
+g.beginPath();for(let k=0;k<=48;k++)g.lineTo(...arc(k/48,1.28));g.strokeStyle='#ffe19b';g.lineWidth=2;g.stroke()
+let [x,y]=arc(.5,1.73)
+if(hit.every((p,i)=>Math.hypot(p[0]-x,p[1]-y)>r+25))badge=()=>{g.fillStyle='#081421e6';g.fillRect(x-27,y-11,54,22);g.fillStyle='#ffe19b';g.font='bold 13px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(deg,x,y)}
+}
+function head(p,v,col,k){
+let n=Math.hypot(v[0],v[1]);if(n<.001)return
+let a=v[0]/n,b=v[1]/n,[x,y]=p
+g.beginPath();g.moveTo(x+a*k*.6,y+b*k*.6)
+for(let j of [-1,1])g.lineTo(x-a*k*.62+j*b*k*.49,y-b*k*.62-j*a*k*.49)
+g.closePath();g.fillStyle=col;g.fill()}
+$('measure').textContent ||= '4 → P · '+(frames[nstep].find(x=>x.k===4)?.key.split(' ')[1]||'no contact');let mode=$('halo').value,read=[],links=[]
+for(let i=0;i<5;i++){
+if(!hit[i])continue
+let atoms=geometry(i,q)
+if($('rings').checked){
+let ax=un(atoms[1]),ay=un(cross(cross(ax,atoms[2]),ax))
+let ring=f=>proj(add(positions[i],mul(add(mul(ax,cos(f)),mul(ay,sin(f))),1.19)))
+for(let j=0;j<32;j++){
+let f=j*PI/16,p=ring(f+PI/32)
+items.push([p[2],()=>{g.save();g.globalAlpha=p[2]<hit[i][2]?.66:.98;g.strokeStyle=colors[i];g.lineWidth=1.8;g.lineCap='round';g.beginPath();for(let l=0;l<=4;l++)g.lineTo(...ring(f+l*PI/64));g.stroke();g.restore()}])
+}}
+if($('roles').checked)for(let link of frames[Math.round(t)]){
+if(link.i!==i||!hit[link.j])continue
+let {j,h}=link
+let a=proj(add(positions[i],atoms[h])),v=add(hit[j],mul(a,-1))
+line(a,hit[j],1.6,'#fff',[4,4]);head(add(a,mul(v,.52)),v,'#fff',10)
+}
+if(!(mode==='all'||mode===String(i)||mode==='both'&&(i===0||i===4)))continue
+let T=torque(i,q),power=norm(T)/peaks[i]
+read.push((i||'P')+' '+Math.round(power*100)+'%')
+if(power<.025)continue
+let n=un(T),a=un(cross(n,Math.abs(n[1])<.96?[0,1,0]:[1,0,0])),b=cross(n,a),center=add(positions[i],com(atoms))
+let pt=f=>proj(add(center,mul(add(mul(a,cos(f)),mul(b,sin(f))),1.49)))
+let color=colors[i],width=1+power*2.6
+for(let j=0;j<32;j++){
+let f=j*PI/16,p=pt(f+PI/32)
+items.push([p[2],()=>{g.save();g.globalAlpha=(.48+.52*power)*(p[2]<hit[i][2]?.68:1)
+g.lineCap='round';g.shadowColor=color;g.shadowBlur=7
+g.beginPath();for(let l=0;l<=4;l++)g.lineTo(...pt(f+l*PI/64))
+g.strokeStyle=color;g.lineWidth=width;g.stroke();g.restore()}])}
+for(let f of [.3,.3+PI]){
+let p=pt(f),v=add(pt(f+.02),mul(pt(f-.02),-1))
+items.push([p[2]+1,()=>{g.save();g.globalAlpha=Math.min(1,.55+power*3);g.shadowColor=color;g.shadowBlur=6;head(p,v,color,17);head(p,v,'#fff',10);g.restore()}])}}
+$('tor').textContent=(read.length?'Torque · % of own peak　'+read.join('   /   '):'')
+updateTable(Math.round(t),pair,positions)
+$('tor').hidden=!$('tor').textContent
+items.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());if(badge)badge()
+}
+function toggle(v){$("watch").disabled=v;run=v;last=0;$('play').textContent=v?'Pause':'Play'}
+$('play').onclick=()=>run?seek(Math.round(t)):t>=600?$("replay").click():toggle(true)
+function seek(n){toggle(false);t=Math.max(0,Math.min(600,n));$('time').value=t;draw()}
+$('time').oninput=e=>seek(+e.target.value)
+$('prev').onclick=()=>seek(Math.round(t)-1);$('next').onclick=()=>seek(Math.round(t)+1)
+for(let id of ['trail','plane','pair','labels','size','choice','hide','guide','align','roles','halo','rings','showTable'])$(id).oninput=()=>{if($('pair').checked&&['1','2','3'].includes($('halo').value)){if(id==='pair')$('halo').value='4';else $('pair').checked=false}draw()}
+$('home').onclick=()=>{yaw=pitch=0;zoom=1;draw()}
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.01;pitch-=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY];draw()}}
+c.onlostpointercapture=()=>drag=null
+c.onwheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw()}
+let due=0
+function tick(now){
+if(run&&(!last||now>=due-.4)){
+let period=1000/+$('fps').value
+if(last)t=(t+Math.min(250,now-last)*.075*+$('speed').value)
+if(t>=600){t=600;toggle(false)}
+due=(!last||now-due>period?now:due)+period;last=now
+$('time').value=Math.round(t);draw()
+}
+requestAnimationFrame(tick)}
+$('fps').onchange=()=>last=0
+document.addEventListener('visibilitychange',()=>last=0)
+const viewer=$('viewer')
+function options(open){$('tools').hidden=!open;$('options').textContent=open?'Overlays ▴':'Overlays ▾';$('options').setAttribute('aria-expanded',String(open))}
+$('options').onclick=()=>options($('tools').hidden)
+let saved
+function widen(on){
+if(on===viewer.classList.contains('big'))return
+if(on){saved=[$('showTable').checked,!$('tools').hidden,scrollY];$('showTable').checked=false;options(false)}
+else{$('showTable').checked=saved[0];options(saved[1])}
+viewer.classList.toggle('big',on);$('full').textContent=on?'Exit fullscreen':'⛶ Fullscreen'
+draw();if(!on)scrollTo(0,saved[2])}
+$('full').onclick=async()=>{
+if(document.fullscreenElement){await document.exitFullscreen();return}
+if(viewer.classList.contains('big')){widen(false);return}
+widen(true)
+try{await viewer.requestFullscreen()}catch{ /* expanded in-page view */ }
+}
+document.addEventListener('fullscreenchange',()=>widen(document.fullscreenElement===viewer))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)widen(false)})
+new ResizeObserver(()=>draw()).observe(c)
+$('watch').onclick=()=>{if(!viewer.classList.contains('big'))viewer.scrollIntoView({block:'start'});$('replay').click()}
+onresize=draw;draw();requestAnimationFrame(tick)
+</script>
