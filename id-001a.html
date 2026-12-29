@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Anatomy of a Water Dimer — ID-001A</title>
+<style>
+*{box-sizing:border-box}body{background:#07121d;color:#eff7ff;font:14px system-ui;margin:auto;padding:14px 2%;max-width:1600px}small,output,b,.tag{font:13px Consolas,monospace}small{color:#86e4d2;letter-spacing:2px}h1,h2{font:normal clamp(24px,2.3vw,38px) Georgia;margin:5px 0}h2{font-size:22px;margin:0;color:var(--c)}header,nav,.head,.read,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+p{margin:0;color:#b1c6da}nav{margin:12px 0;justify-content:flex-start}button{background:#112336;color:#c4d6e9;border:1px solid #334d63;border-radius:6px;padding:7px 11px;cursor:pointer;font:inherit}button:hover{border-color:#86e4d2}button[aria-pressed=true]{background:#214546;color:#b6ffed;border-color:#78cbbb}input{accent-color:#83deca;width:88px;vertical-align:middle}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#0b1928;border:1px solid #2e455a;border-top:3px solid var(--c);border-radius:12px;overflow:hidden;min-width:0}.head,.read{padding:9px 15px}.head{background:#102134}.tag{color:#bbcfdf}.scene{background:radial-gradient(ellipse,#18324b,#081523);position:relative}canvas{width:100%;height:clamp(174px,calc(100vh - 457px),660px);display:block;touch-action:none;cursor:grab}.read{color:#ccdae6;border-bottom:1px solid #30465b}output{font-size:18px;font-weight:bold}.chart{padding:6px 9px}.row{width:100%;display:grid;grid-template-columns:110px 1fr 84px;align-items:center;text-align:left;background:none;border-color:transparent;padding:4px 7px;height:clamp(27px,3.9vh,37px)}.row:last-child{border-top:1px solid #496074;font-weight:700}.row b{text-align:right;font-size:15px}.rail{height:100%;position:relative;background:linear-gradient(90deg,transparent 49.8%,#94adbe 49.8% 50.2%,transparent 50.2%)}i{position:absolute;top:25%;height:50%;border-radius:2px}footer{margin:8px 0;color:#adc3d5;font-size:12px}.g{color:#69e5b0}.r{color:#ff897e}nav span{flex:1}
+@media(max-width:1000px){.row{grid-template-columns:96px 1fr 74px;font-size:13px}.row b{font-size:13px}button{padding:5px}canvas{height:clamp(180px,calc(100vh - 475px),390px)}}
+@media(max-width:740px){main{grid-template-columns:1fr}canvas{height:230px}nav span{display:none}body{font-size:13px}.head,.read{padding:7px}}
+</style>
+<header><div><small>FIRST TEN MOLECULES / ID-001A</small><h1>The Anatomy of a Water Dimer</h1><p>Attraction and Repulsion at Nearly Identical Distances</p></div><p>SAPT0 / jun-cc-pVDZ · kcal/mol</p></header>
+<nav><span id="layers"></span><button id="spin">Pause</button><button id="bis" aria-pressed="false">Bisectors</button><label>Zoom <input type="range" min="65" max="165" value="100"></label><button id="reset">Reset camera</button></nav>
+<main></main><footer><div><span class="g">● Negative · attractive</span>　<span class="r">● Positive · repulsive</span>　Link width ∝ |energy|</div><div>Shared axis ±9 kcal/mol · Drag either view to rotate · Scroll to zoom</div></footer>
+<script>
+const data=[{"frame":404,"step":201250,"ids":[227,234],"xyz":[[-1.4589957665205886,2.9029136390516636e-16,1.4301954895129828e-15],[-1.5539578381929489,0.9630763069682976,-3.253976025296203e-19],[-1.6108606073476468,-0.3470637109237241,-0.9234637208793971],[1.4589957665205893,3.6646811408581075e-16,8.471309813217655e-17],[0.4710259558969748,-0.0014465535664085307,0.0007733557528616483],[1.7094373607216389,-0.6086146862307098,-0.7809429846655457]],"distance":2.917991533041178,"angle":179.8561781857109,"sites":[3,4,0],"bisectors":[[-0.21638096451577737,0.5597854721414024,-0.7998871816541688],[-0.6142063297517169,-0.48614083964308497,-0.621625022440411]],"e":[-7.815745305293476,8.388020847074012,-2.4093538822369776,-1.4033453061981995,-3.2404236466546426]},{"frame":250,"step":162750,"ids":[117,241],"xyz":[[-1.4579588495221671,3.0542456776662405e-16,5.80297211455013e-16],[-1.8514058980914747,0.8367130310375841,-2.788462147080269e-19],[-1.9286557915688605,-0.42648861660054754,-0.6754563056616172],[1.4579588495221667,-8.050249288479445e-16,8.583660332008091e-17],[2.133847893662858,0.13620999591240363,-0.6826027981367528],[1.8893735877407003,0.047177561621613066,0.838085867037067]],"distance":2.915917699044334,"angle":50.62685814026735,"sites":[0,1,3],"bisectors":[[-0.7378562284687191,0.3518272166646507,-0.5760085031698075],[0.974607826905223,0.1608190716490563,0.155810172739186]],"e":[2.9564970695108976,1.8597643338955598,-0.35063369699250013,-0.42188672558639795,4.043740980827559]}],names=['Electrostatics','Exchange','Induction','Dispersion','Total'],q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],color=v=>v<0?'#69e5b0':'#ff897e',num=v=>(v<0?'−':'+')+Math.abs(v).toFixed(4)
+let k=4,a=.52,b=.10,auto=true,show=false,drag=null,z=q('input')
+q('#layers').outerHTML=names.map((n,i)=>'<button data-i="'+i+'">'+n+'</button>').join('')+'<span></span>'
+data.forEach((d,j)=>{
+q('main').insertAdjacentHTML('beforeend','<article style="--c:'+color(d.e[4])+'"><div class="head"><h2>'+(j?'Repulsive':'Attractive')+' · '+d.frame+'</h2><div class="tag">O–O '+d.distance.toFixed(5)+' Å　Donor '+d.angle.toFixed(2)+'°</div></div><div class="scene"><canvas aria-label="Water molecules '+d.ids.join(' and ')+'"></canvas></div><div class="read"><span></span><output></output></div><div class="chart">'+d.e.map((v,i)=>'<button class="row" data-i="'+i+'">'+names[i]+'<div class="rail"><i style="background:'+color(v)+';width:'+Math.abs(v)*50/9+'%;'+(v<0?'right':'left')+':50%"></i></div><b style="color:'+color(v)+'">'+num(v)+'</b></button>').join('')+'</div></article>')
+})
+function select(i){k=i;all('[data-i]').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.i===k));all('output').forEach((t,j)=>{let v=data[j].e[k];t.style.color=color(v);t.textContent=num(v)+' kcal/mol';t.previousSibling.textContent=names[k]+' · '+data[j].ids.join(' / ')})}
+all('[data-i]').forEach(t=>t.onclick=()=>select(+t.dataset.i));select(4)
+function play(p){auto=p;q('#spin').textContent=p?'Pause':'Resume'}
+q('#spin').onclick=()=>play(!auto);q('#bis').onclick=e=>e.target.setAttribute('aria-pressed',show=!show);q('#reset').onclick=()=>{a=.52;b=.10;z.value=100}
+const views=all('canvas')
+views.forEach(c=>{
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=e;play(false)}
+c.onpointermove=e=>{if(drag){b+=(e.clientX-drag.clientX)*.009;a-=(e.clientY-drag.clientY)*.009;drag=e}}
+c.onlostpointercapture=()=>drag=null
+c.onwheel=e=>{e.preventDefault();z.value=+z.value-Math.sign(e.deltaY)*5}
+})
+function draw(c,j){
+let d=data[j],g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio,2),s=Math.min(w/6.2,h/3.45)*z.value/100
+if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h)
+function project([x,y,t]){let u=t*Math.cos(a)+y*Math.sin(a);return [w/2+s*(x*Math.cos(b)+u*Math.sin(b)),h/2-s*(y*Math.cos(a)-t*Math.sin(a)),u*Math.cos(b)-x*Math.sin(b)]}
+let p=d.xyz.map(project),v=d.e[k]
+function line(l,m,col,n){g.beginPath();g.moveTo(...l);g.lineTo(...m);g.lineCap='round';g.strokeStyle=col;g.lineWidth=n;g.stroke()}
+line(p[0],p[3],color(v),Math.abs(v)*1.85)
+let items=[]
+p.forEach(([x,y,t],i)=>{
+let H=i%3,R=s*(H?.225:.375),o=p[i-H]
+if(H)items.push([(o[2]+t)/2,()=>line(o.map((x,n)=>x+.32*(p[i][n]-x)),p[i].map((x,n)=>x+.18*(o[n]-x)),'#9ab2c6',s*.145)])
+items.push([t,()=>{let f=g.createRadialGradient(x-R*.33,y-R*.4,R*.025,x,y,R)
+;(H?['white','#ebf2fc','#8197ae']:['#ffdad0','#ef4740','#801927']).forEach((col,l)=>f.addColorStop([0,.43,1][l],col))
+g.fillStyle=f;g.beginPath();g.arc(x,y,R,0,7);g.fill()}])})
+items.sort((x,y)=>x[0]-y[0]).forEach(x=>x[1]())
+if(show)d.bisectors.forEach((u,i)=>{let l=p[3*i],m=project(d.xyz[3*i].map((x,n)=>x+1.48*u[n])),t=Math.atan2(m[1]-l[1],m[0]-l[0]);if(Math.hypot(m[0]-l[0],m[1]-l[1])<12)return;line(l,m,'#ffd77d',2);for(let h of [-.48,.48])line(m,[m[0]-10*Math.cos(t+h),m[1]-10*Math.sin(t+h)],'#ffd77d',2)})
+}
+let last=0
+function loop(t){if(auto){a+=Math.min(50,t-last)*.00038;b=.18*Math.sin(a*.8)}last=t;views.forEach(draw);requestAnimationFrame(loop)}requestAnimationFrame(loop)
+</script></html>
