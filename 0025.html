@@ -8,7 +8,7 @@
 <p>All fields use RHF irrespective of the mechanical method. Valence omits one lowest occupied orbital per oxygen. Inner and outer levels are 0.080 and 0.012 e/a₀³. The silver reference always includes A+B+C as a comparison field, even over the native AB view. The monomer reference and redistribution use the common trimer basis. ESP on outer valence is clipped at ±0.260 Eh/e. Display triangles interpolate the sampled field at 0.12 Å spacing. Near-core peaks are resolution dependent. Common-basis AB may include force on the C ghost, which is excluded from the AB radial projection. MP2 response warnings are retained. Two-step derivative validation covers the 0030 AB radial diagnostic.</p></details>
 <div id=controls><nav><select id=method aria-label=Method><option value=MB>MB-pol</option><option>RHF</option><option>RHF-CP</option><option>MP2</option><option>MP2-CP</option></select>
 <label id=pl>Pair <select id=pair><option>AB</option><option>AC</option><option>BC</option></select></label>
-<select id=field aria-label="Density overlay"><option value="">No redistribution</option><option value=ref>Monomer density sum</option><option value=pair>Pairwise Δρ</option><option value=delta>Complete Δρ</option><option value=three>Nonadditive Δρ</option></select>
+<select id=field aria-label="Density overlay"><option value="">No redistribution</option><option value=ref>Monomer density sum</option><option value=pair>Pairwise Δρ</option><option value=delta selected>Complete Δρ</option><option value=three>Nonadditive Δρ</option></select>
 <label>|Δρ| <select id=iso></select></label><label>Opacity <input id=opacity type=range min=5 max=100 value=48></label><label>Vectors <input id=gain type=range min=20 max=300 value=100></label><label>Zoom <input id=zoom type=range min=45 max=210 value=100></label></nav>
 <div class=flex id=layers></div></div><div id=legend class=dim></div><main></main><div id=bottom></div><footer>Drag either view to rotate all panels · Wheel to zoom · Click ⤢ to expand · Numbers use original coordinates and unrounded energies.</footer>
 <script>
@@ -19,17 +19,18 @@ $('pl').hidden=B
 if(!B)$('field').querySelector('[value=pair]').remove()
 let layers={atoms:'Atoms',bonds:'O–H bonds',labels:'IDs',triangle:'O triangle',dist:'Distances',hb:'H···O geometry',bis:'Bisectors',dip:'Dipoles',inner:'Inner',outer:'Outer',esp:'ESP',force:'Forces',rad:'Radial',tor:'Torques'}
 if(B)Object.assign(layers,{ghost:'Reference C',res:'3B force overlay'})
-$('layers').innerHTML=Object.entries(layers).map(([id,t])=>'<label><input type=checkbox id='+id+(['atoms','bonds','labels','outer',B?'rad':'triangle'].includes(id)?' checked':'')+'>'+t+'</label>').join('')
+$('layers').innerHTML=Object.entries(layers).map(([id,t])=>'<label><input type=checkbox id='+id+(['atoms','bonds','labels','outer','inner','rad','tor','triangle'].includes(id)?' checked':'')+'>'+t+'</label>').join('')
 if(!B)$('layers').insertAdjacentHTML('beforeend','<label>SAPT <select id=sapt><option>Off</option>'+sn.map(x=>'<option>'+x+'</option>').join('')+'</select></label>')
+$('sapt').value='Combined'
 function levels(){$('iso').innerHTML=(val('field')==='three'?[20,50,100]:[200,600,1500]).map(n=>'<option value='+n+'>'+(n/1e6).toFixed(5)+'</option>').join('');$('iso').selectedIndex=1}
 levels()
 const panels=Array.from({length:N},(_,i)=>B?data[0]:data[i])
 let main=document.querySelector('main');main.style.setProperty('--n',N)
 main.innerHTML=panels.map((d,i)=>'<article><div class=bar><h2>'+(B?['1 · Isolated AB','2 · Pairwise sum','3 · Complete ABC'][i]:['X · MB-pol favorable','Y · MB-pol unfavorable'][i])+'</h2><button title="Expand panel">⤢</button></div><div class=bar><output></output><span class=dim></span></div><canvas></canvas><div class=pad></div></article>').join('')
 for(let d of data)for(let [k,a] of Object.entries(d.mesh))d.mesh[k]=a.map((v,i)=>new [Int16Array,Uint16Array,Int8Array][i](Uint8Array.from(atob(v),c=>c.charCodeAt(0)).buffer))
-let canv=all('canvas'),angle=.15,yaw=.08,auto=true,last=0,drag,expanded=-1,dirty=true
+let canv=all('canvas'),angle=.15,yaw=4.64,auto=true,last=0,drag,expanded=-1,dirty=true
 function play(t){auto=t;$('spin').textContent=t?'Pause':'Resume'}
-$('spin').onclick=()=>play(!auto);$('reset').onclick=()=>{angle=.15;yaw=.08;$('zoom').value=100;dirty=true}
+$('spin').onclick=()=>play(!auto);$('reset').onclick=()=>{angle=.15;yaw=4.64;$('zoom').value=100;dirty=true}
 $('clean').onclick=()=>$('clean').textContent=document.body.classList.toggle('clean')?'Show controls':'Hide controls'
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 all('article button').forEach((t,i)=>t.onclick=()=>{expanded=expanded===i?-1:i;document.body.classList.toggle('focus',expanded>=0);main.style.setProperty('--n',expanded<0?N:1);all('article').forEach((a,j)=>a.hidden=expanded>=0&&j!==expanded);dirty=true})
